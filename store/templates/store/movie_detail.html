@@ -1,0 +1,39 @@
+{% extends "store/base.html" %}
+{% block content %}
+<div class="row">
+  <div class="col-md-4">
+    {% if movie.image %}<img src="{{ movie.image.url }}" class="img-fluid rounded" alt="{{ movie.title }}">{% endif %}
+  </div>
+  <div class="col-md-8">
+    <h2>{{ movie.title }}</h2>
+    <p class="lead">${{ movie.price }}</p>
+    <p>{{ movie.description }}</p>
+    {% if user.is_authenticated %}
+      <a href="{% url 'cart_add' movie.pk %}" class="btn btn-success">Add to Cart</a>
+    {% else %}
+      <p><a href="{% url 'login' %}">Log in</a> to add to cart.</p>
+    {% endif %}
+  </div>
+</div>
+<hr>
+<h4>Reviews</h4>
+{% if user.is_authenticated %}
+  <a class="btn btn-outline-primary btn-sm mb-3" href="{% url 'review_create' movie.pk %}">Write a review</a>
+{% else %}
+  <p><a href="{% url 'login' %}">Log in</a> to write a review.</p>
+{% endif %}
+<ul class="list-group">
+  {% for r in reviews %}
+    <li class="list-group-item">
+      <strong>{{ r.user.username }}</strong> — {{ r.rating }}/5
+      <p class="mb-1">{{ r.body }}</p>
+      {% if r.user == user %}
+        <a href="{% url 'review_edit' r.pk %}">Edit</a> •
+        <a href="{% url 'review_delete' r.pk %}">Delete</a>
+      {% endif %}
+    </li>
+  {% empty %}
+    <li class="list-group-item">No reviews yet.</li>
+  {% endfor %}
+</ul>
+{% endblock %}

@@ -1,0 +1,20 @@
+{% extends "store/base.html" %}
+{% block content %}
+<h2>All Movies</h2>
+<div class="row row-cols-1 row-cols-md-3 g-4">
+  {% for m in movies %}
+  <div class="col">
+    <div class="card h-100">
+      {% if m.image %}<img src="{{ m.image.url }}" class="card-img-top" alt="{{ m.title }}">{% endif %}
+      <div class="card-body">
+        <h5 class="card-title">{{ m.title }}</h5>
+        <p class="card-text small text-muted">${{ m.price }}</p>
+        <a href="{% url 'movie_detail' m.pk %}" class="btn btn-primary">Details</a>
+      </div>
+    </div>
+  </div>
+  {% empty %}
+    <p>No movies found.</p>
+  {% endfor %}
+</div>
+{% endblock %}
